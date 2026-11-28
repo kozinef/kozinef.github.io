@@ -1,0 +1,169 @@
+:root {
+	color-scheme: dark;
+	--bg: #111317;
+	--panel: #151d17;
+	--text: #e2e8dd;
+	--muted: #91a18f;
+	--accent: #a4e47c;
+	--line: #2b382c;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font: 16px/1.7 "Space Mono", monospace;
+}
+
+a {
+	color: var(--accent);
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 25px 0;
+	border-bottom: 1px solid var(--line);
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.brand {
+	color: var(--accent);
+}
+
+nav {
+	display: flex;
+	gap: 20px;
+}
+
+nav a {
+	color: var(--muted);
+}
+
+main {
+	padding: 76px 0 64px;
+}
+
+.eyebrow {
+	color: var(--accent);
+	font-size: 13px;
+}
+
+h1 {
+	margin: 12px 0 18px;
+	font-size: clamp(36px, 8vw, 58px);
+	font-weight: 700;
+	line-height: 1.12;
+	letter-spacing: -3px;
+}
+
+.intro {
+	max-width: 620px;
+	color: #b6c1b2;
+	font-size: 17px;
+}
+
+.prompt {
+	color: var(--accent);
+	animation: blink 1s steps(1, end) infinite;
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.prompt {
+		animation: none;
+	}
+}
+
+section {
+	margin-top: 58px;
+}
+
+h2 {
+	margin: 0 0 18px;
+	font-size: 17px;
+	font-weight: 500;
+}
+
+h2::before {
+	content: "# ";
+	color: var(--accent);
+}
+
+.card {
+	padding: 23px 25px;
+	border: 1px solid var(--line);
+	background: var(--panel);
+}
+
+.card p {
+	margin: 0;
+	color: #b6c1b2;
+}
+
+.details {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 12px;
+}
+
+.detail {
+	padding: 16px;
+	border: 1px solid var(--line);
+	color: var(--muted);
+}
+
+.detail strong {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--text);
+	font-weight: 500;
+}
+
+.contact {
+	color: var(--muted);
+}
+
+footer {
+	padding: 20px 0 32px;
+	border-top: 1px solid var(--line);
+	color: var(--muted);
+	font-size: 12px;
+}
+
+@media (max-width: 520px) {
+	header {
+		align-items: flex-start;
+		gap: 16px;
+	}
+
+	nav {
+		gap: 11px;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+	}
+
+	main {
+		padding-top: 54px;
+	}
+
+	.details {
+		grid-template-columns: 1fr;
+	}
+}
